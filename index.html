@@ -208,10 +208,14 @@ body { transition:background-color .6s; }
 .stone.on .rock { fill:var(--blue); }
 .stone.future .rock { stroke:var(--tomato); stroke-dasharray:5 4; }
 .stone.future.on .rock { fill:var(--tomato); }
-.stone.side .rock { stroke:var(--tomato); stroke-dasharray:4 3; }
-.stone.side.on .rock { fill:var(--tomato); }
+.stone .seg { opacity:.55; transition:opacity .2s, stroke-width .2s; }
+.stone:hover .seg, .stone:focus-visible .seg, .stone.on .seg { opacity:1; stroke-width:9; }
+.stone .dot { fill:var(--tile); stroke:var(--lc); stroke-width:2.5; }
+.stone.on .dot { fill:var(--lc); }
+.stone .tick { fill:var(--tile); stroke:var(--lc); stroke-width:2; }
+.stone .lane, .lane { font:500 11px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; fill:var(--soft); }
 .stop-cols.one { grid-template-columns:1fr; }
-.stone .yr { font:500 10.5px 'IBM Plex Mono',monospace; letter-spacing:.08em; fill:var(--soft); }
+#path .yr, .stone .yr { font:500 10.5px 'IBM Plex Mono',monospace; letter-spacing:.08em; fill:var(--soft); }
 .stone .nm { font:600 13px 'Inter Tight',sans-serif; fill:var(--ink); }
 .stone .rt { font:400 11px 'IBM Plex Mono',monospace; fill:var(--tomato); letter-spacing:.06em; }
 .stone .in { font:400 9px 'IBM Plex Mono',monospace; fill:var(--soft); letter-spacing:.1em; }
@@ -518,9 +522,9 @@ footer.f a { color:var(--ink); }
   <section class="view wv" id="v-work" hidden>
     <div class="ph"><h1>Work <em>rigor</em></h1><p>Projects I've worked on, and what I'm learning along the way.</p></div>
     <div class="chips" id="wchips"></div>
-    <div id="learnSec"><div class="sech"><h2>Career <em>path</em></h2><span class="mono soft">Tap a stone</span></div>
+    <div id="learnSec"><div class="sech"><h2>Career <em>path</em></h2><span class="mono soft">2011 → now</span></div>
     <div class="path" id="path"></div>
-    <div class="legend mono soft"><span>Stone size = scope</span><span>+ Side branch</span></div>
+    <div class="legend mono soft"><span>Tap a line</span><span>● Start · • Promotion</span></div>
     <article class="stop" id="stop" aria-live="polite"></article></div>
     <div id="projSec"><div class="sech"><h2>Projects</h2><span class="mono soft">Toy data, real ideas</span></div>
     <div id="demos"></div></div>
@@ -829,62 +833,61 @@ function renderLife() {
 document.getElementById("lchips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lTheme = b.dataset.t || null; renderLife(); } });
 
 // ---------- career path ----------
-// Real history (from LinkedIn). scope: 1-4 = stone size · side: true = small side-branch stone
+// Real history (from LinkedIn). Parallel lanes on a time axis: s/e = start/end as decimal years (e: null = now)
+const LANES = [{ id: "school", label: "School", c: "var(--tomato)" }, { id: "work", label: "Work", c: "var(--blue)" }, { id: "side", label: "On the side", c: "var(--soft)" }];
 const CAREER = [
-  { name: "Shanghai", years: "2011–2015", role: "B.S. GIS, Shanghai Normal University", scope: 1,
+  { name: "Shanghai", lane: "school", s: 2011.7, e: 2015.5, years: "2011–2015", role: "B.S. GIS, Shanghai Normal University",
     did: ["Spatial analysis and mapping"], tags: ["GIS", "ArcGIS", "SQL"] },
-  { name: "NYU", years: "2015–2017", role: "M.Eng. Urban Systems, New York University", scope: 2,
+  { name: "NYU", lane: "school", s: 2015.7, e: 2017.4, years: "2015–2017", role: "M.Eng. Urban Systems, New York University",
     did: ["Data track: statistics, machine learning, R and Python"], tags: ["R", "Python", "ML"] },
-  { name: "Foodpairing", years: "2016–2017", role: "Data science intern", scope: 1,
+  { name: "Foodpairing", lane: "work", s: 2016.75, e: 2017.05, years: "2016–2017", role: "Data science intern",
     did: ["Text mining food data at scale"], tags: ["Python", "MongoDB", "Text"] },
-  { name: "NYU", years: "2016–2017", role: "Spatial data analyst", scope: 1,
+  { name: "NYU", lane: "side", s: 2016.85, e: 2017.4, years: "2016–2017", role: "Spatial data analyst",
     did: ["Data pipelines and map dashboards for a research team"], tags: ["APIs", "GeoJSON", "Mapbox"] },
-  { name: "Estée Lauder", years: "2017–2018", role: "Data analyst", scope: 2,
+  { name: "Estée Lauder", lane: "work", s: 2017.7, e: 2018.8, years: "2017–2018", role: "Data analyst",
     did: ["Data quality reports and live dashboards"], tags: ["SQL", "Tableau", "R"] },
-  { name: "WeWork", years: "2018–2020", role: "Market intelligence analyst", scope: 2,
+  { name: "WeWork", lane: "work", s: 2018.8, e: 2020.4, years: "2018–2020", role: "Market intelligence analyst",
     did: ["Market data across 200+ cities", "An occupancy index for real estate markets"], tags: ["SQL", "PostGIS", "Tableau"] },
-  { name: "LinkedIn", years: "2020–now", role: "Senior data scientist", scope: 4,
+  { name: "LinkedIn", lane: "work", s: 2020.4, e: null, years: "2020–now", role: "Senior data scientist", steps: [2022.2, 2023.7],
     did: ["Data analyst · 2020", "Data scientist · 2022", "Senior data scientist · 2023"], tags: ["Experiments", "Product", "Python"] },
-  { name: "UpHonest", years: "2023–now", role: "VC scout, on the side", scope: 0, side: true,
+  { name: "UpHonest", lane: "side", s: 2023.1, e: null, years: "2023–now", role: "VC scout, part-time",
     did: ["Spotting early-stage startups"], tags: ["Startups"] }
 ];
 const pathEl = document.getElementById("path"), stopEl = document.getElementById("stop");
-let stopI = CAREER.findIndex(c => !c.side && /now/.test(c.years)); if (stopI < 0) stopI = 0;
-let pathMode = null;
-function drawPath(force) {
-  if (!pathEl.clientWidth) return; const tall = pathEl.clientWidth < 620; if (tall === pathMode && !force) return; pathMode = tall;
-  const main = CAREER.filter(c => !c.side), n = main.length;
-  const W0 = tall ? 360 : 1300, H0 = tall ? 90 + n * 150 + 40 : 280;
-  const mp = main.map((_, i) => tall ? [i % 2 ? 230 : 130, 90 + i * 150] : [90 + i * (W0 - 360) / (n - 1), 150 + (i % 2 ? -22 : 22)]);
-  const [lx, ly] = mp[n - 1];
-  let mi = 0; const pts = CAREER.map(c => c.side ? (tall ? [lx + 120, ly + 130] : [lx + 150, ly - 70]) : mp[mi++]);
-  let d = tall ? `M ${mp[0][0]} 10` : `M 10 ${mp[0][1] + 10}`;
-  mp.forEach(([x, y], i) => { const [px, py] = i ? mp[i - 1] : (tall ? [mp[0][0], 10] : [10, mp[0][1] + 10]);
-    d += tall ? ` C ${px} ${(py + y) / 2}, ${x} ${(py + y) / 2}, ${x} ${y}` : ` C ${(px + x) / 2} ${py}, ${(px + x) / 2} ${y}, ${x} ${y}`; });
-  let g = `<path d="${d}" fill="none" stroke="var(--hair)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>`;
-  CAREER.forEach((c, i) => { if (!c.side) return; const [sx, sy] = pts[i];
-    const bd = tall ? `M ${lx} ${ly} C ${lx} ${ly + 80}, ${sx} ${sy - 60}, ${sx} ${sy}` : `M ${lx} ${ly} C ${lx + 70} ${ly}, ${sx - 60} ${sy}, ${sx} ${sy}`;
-    g += `<path d="${bd}" fill="none" stroke="var(--hair)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>`; });
+let stopI = CAREER.findIndex(c => c.name === "LinkedIn"); if (stopI < 0) stopI = 0;
+function drawPath() {
+  const W0 = 1300, L = 130, R = 40, Y0 = 2011, Y1 = 2027, NOW = 2026.95, laneH = 96, top = 56;
+  const H0 = top + LANES.length * laneH + 34, X = y => L + (y - Y0) * (W0 - L - R) / (Y1 - Y0);
+  const LY = id => top + LANES.findIndex(l => l.id === id) * laneH + laneH / 2;
+  let g = "";
+  for (let y = Y0; y <= Y1; y++) g += `<path d="M ${X(y)} ${top - 6} V ${H0 - 30}" stroke="var(--hair)" stroke-width="1" ${y % 2 ? 'stroke-dasharray="1 5"' : ""}/>` +
+    (y % 2 ? "" : `<text class="yr" x="${X(y)}" y="${H0 - 12}" text-anchor="middle">${y}</text>`);
+  g += `<path d="M ${X(NOW)} ${top - 14} V ${H0 - 30}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3"/><text class="yr" x="${X(NOW)}" y="${top - 20}" text-anchor="middle">now</text>`;
+  LANES.forEach(l => { const y = LY(l.id);
+    g += `<text class="lane" x="12" y="${y + 4}">${l.label}</text><path d="M ${L - 10} ${y} H ${W0 - R}" stroke="var(--hair)" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>`; });
+  const flip = {}; // alternate label above/below within a lane
   CAREER.forEach((c, i) => {
-    const [x, y] = pts[i], rx = c.side ? 26 : 34 + c.scope * 8, ry = c.side ? 14 : 18 + c.scope * 4;
-    const wob = `M ${x - rx} ${y} C ${x - rx} ${y - ry * 1.15}, ${x + rx * .85} ${y - ry * 1.1}, ${x + rx} ${y - ry * .15} C ${x + rx * 1.08} ${y + ry * .95}, ${x - rx * .75} ${y + ry * 1.15}, ${x - rx} ${y} Z`;
-    const big = tall ? 'style="font-size:15px"' : "", yt = tall ? 'style="font-size:12px"' : "";
-    g += `<g class="stone${c.side ? " side" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(c.role)}, ${esc(c.years)}">
-      <text class="yr" x="${x}" y="${y - ry - 14}" text-anchor="middle" ${yt}>${esc(c.years)}</text>
-      <path class="rock" d="${wob}"/>
-      <text class="in" x="${x}" y="${y + 3}" text-anchor="middle">${c.side ? "+" : String(i + 1).padStart(2, "0")}</text>
-      <text class="nm" x="${x}" y="${y + ry + 22}" text-anchor="middle" ${big}>${esc(c.name)}</text>
+    const lane = LANES.find(l => l.id === c.lane), y = LY(c.lane), x1 = X(c.s), x2 = X(c.e ?? NOW);
+    const up = flip[c.lane] = !flip[c.lane], ty = up ? y - 16 : y + 26;
+    g += `<g class="stone" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(c.role)}, ${esc(c.years)}" style="--lc:${lane.c}">
+      <path class="hit" d="M ${x1} ${y} H ${x2}" stroke="transparent" stroke-width="28"/>
+      <path class="seg" d="M ${x1} ${y} H ${x2}" stroke="${lane.c}" stroke-width="7" stroke-linecap="round"/>
+      ${(c.steps || []).map(s => `<circle class="tick" cx="${X(s)}" cy="${y}" r="4.5"/>`).join("")}
+      <circle class="dot" cx="${x1}" cy="${y}" r="7"/>
+      <text class="nm" x="${x1}" y="${ty}" text-anchor="start">${esc(c.name)}</text>
     </g>`;
   });
-  pathEl.innerHTML = `<svg viewBox="0 0 ${W0} ${H0}" style="${tall ? "min-width:0;max-width:420px;margin:0 auto" : ""}">${g}</svg>`;
+  pathEl.innerHTML = `<svg viewBox="0 0 ${W0} ${H0}" style="min-width:900px">${g}</svg>`;
   document.querySelectorAll(".stone").forEach(s => s.classList.toggle("on", +s.dataset.i === stopI));
 }
-drawPath(); new ResizeObserver(drawPath).observe(pathEl);
+drawPath();
+// on narrow screens the chart scrolls sideways: start at the recent end
+new ResizeObserver(() => { if (pathEl.clientWidth && pathEl.scrollWidth > pathEl.clientWidth && !pathEl.dataset.s) { pathEl.dataset.s = 1; pathEl.scrollLeft = pathEl.scrollWidth; } }).observe(pathEl);
 
 function showStop(i) {
-  stopI = i; const c = CAREER[i];
+  stopI = i; const c = CAREER[i], lane = LANES.find(l => l.id === c.lane);
   document.querySelectorAll(".stone").forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-  stopEl.innerHTML = `<div class="stop-top"><div><div class="mono soft">${c.side ? "Side branch" : "Stop " + String(i + 1).padStart(2, "0")} · ${esc(c.years)}</div><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div><div class="tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
+  stopEl.innerHTML = `<div class="stop-top"><div><div class="mono soft">${esc(lane.label)} · ${esc(c.years)}</div><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div><div class="tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
     <div class="stop-cols one"><div><h4>What I did</h4><ul>${c.did.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
     <div class="stop-nav"><button data-d="-1" ${i ? "" : "disabled"}>← Previous</button><button data-d="1" ${i < CAREER.length - 1 ? "" : "disabled"}>Next →</button></div>`;
 }
