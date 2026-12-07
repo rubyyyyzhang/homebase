@@ -257,6 +257,9 @@ body { transition:background-color .6s; }
 @keyframes bob { 50% { transform:translateY(-3px); } }
 /* page */
 .crewpage { max-width:980px; margin:0 auto; }
+/* Work, Life and crew pages sit on one soft paper layer so the text reads clearly above the map */
+#v-work, #v-life, #v-crew { position:relative; background:color-mix(in srgb,var(--bg) 92%,transparent); box-shadow:0 0 40px 24px color-mix(in srgb,var(--bg) 92%,transparent); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); border-radius:24px; padding:4px clamp(16px,3vw,32px) 36px; margin-top:12px; margin-bottom:24px; }
+#v-work #learnSec { background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
 .crewpage .back { display:inline-block; margin-top:26px; color:var(--soft); text-decoration:none; font-size:14px; }
 .cp-head { margin-top:14px; }
 .cp-head .no { color:var(--tomato); }
