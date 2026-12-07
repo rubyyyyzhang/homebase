@@ -208,6 +208,9 @@ body { transition:background-color .6s; }
 .stone.on .rock { fill:var(--blue); }
 .stone.future .rock { stroke:var(--tomato); stroke-dasharray:5 4; }
 .stone.future.on .rock { fill:var(--tomato); }
+.stone.side .rock { stroke:var(--tomato); stroke-dasharray:4 3; }
+.stone.side.on .rock { fill:var(--tomato); }
+.stop-cols.one { grid-template-columns:1fr; }
 .stone .yr { font:500 10.5px 'IBM Plex Mono',monospace; letter-spacing:.08em; fill:var(--soft); }
 .stone .nm { font:600 13px 'Inter Tight',sans-serif; fill:var(--ink); }
 .stone .rt { font:400 11px 'IBM Plex Mono',monospace; fill:var(--tomato); letter-spacing:.06em; }
@@ -515,9 +518,9 @@ footer.f a { color:var(--ink); }
   <section class="view wv" id="v-work" hidden>
     <div class="ph"><h1>Work <em>rigor</em></h1><p>Projects I've worked on, and what I'm learning along the way.</p></div>
     <div class="chips" id="wchips"></div>
-    <div id="learnSec"><div class="sech"><h2>Career <em>path</em></h2><span class="mono soft">Tap a stone to read the reflection</span></div>
+    <div id="learnSec"><div class="sech"><h2>Career <em>path</em></h2><span class="mono soft">Tap a stone</span></div>
     <div class="path" id="path"></div>
-    <div class="legend mono soft"><span><span style="color:var(--tomato)">★</span> How much I enjoyed it</span><span>Stone size = scope</span><span><span style="color:var(--tomato)">- - -</span> Next stone</span></div>
+    <div class="legend mono soft"><span>Stone size = scope</span><span>+ Side branch</span></div>
     <article class="stop" id="stop" aria-live="polite"></article></div>
     <div id="projSec"><div class="sech"><h2>Projects</h2><span class="mono soft">Toy data, real ideas</span></div>
     <div id="demos"></div></div>
@@ -826,48 +829,51 @@ function renderLife() {
 document.getElementById("lchips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lTheme = b.dataset.t || null; renderLife(); } });
 
 // ---------- career path ----------
-// Edit this list with the real story. guess: true = placeholder (wavy underline).
-// joy: 0-5 (halves ok) · scope: 1-5 (stone size) · future: true = dashed stone
+// Real history (from LinkedIn). scope: 1-4 = stone size · side: true = small side-branch stone
 const CAREER = [
-  { name: "School", years: "20XX–20XX", role: "Studying statistics and computer science", joy: 4, scope: 1, guess: true,
-    why: "I picked the field where math meets messy real data.",
-    did: ["Courses in statistics, machine learning and programming", "A first research or class project with real data"],
-    learned: ["Rigor is a habit, not a talent.", "The interesting part starts after the clean dataset ends."],
-    tags: ["Statistics", "Python", "R"] },
-  { name: "First data role", years: "20XX–20XX", role: "Analyst / data scientist", joy: 3.5, scope: 2, guess: true,
-    why: "I wanted to see numbers change real decisions.",
-    did: ["Dashboards, analyses and first A/B tests", "Learned to explain a result to people who don't read p-values"],
-    learned: ["A clear chart beats a clever model.", "Ask what decision the analysis is for before starting it."],
-    tags: ["SQL", "Experiments", "Storytelling"] },
-  { name: "LinkedIn", years: "20XX–now", role: "Senior Data Scientist, Talent Solutions", joy: 4.5, scope: 4, guess: true,
-    why: "Products that help people find work felt worth measuring well.",
-    did: ["Experimentation and measurement for hiring products", "Evaluating AI features: how do we know the answer is good?", "Working closely with product and engineering partners"],
-    learned: ["Measurement is a product too: people have to trust it.", "Good metrics change decisions, not only dashboards."],
-    tags: ["Causal inference", "LLM evaluation", "Product"] }
+  { name: "Shanghai", years: "2011–2015", role: "B.S. GIS, Shanghai Normal University", scope: 1,
+    did: ["Spatial analysis and mapping"], tags: ["GIS", "ArcGIS", "SQL"] },
+  { name: "NYU", years: "2015–2017", role: "M.Eng. Urban Systems, New York University", scope: 2,
+    did: ["Data track: statistics, machine learning, R and Python"], tags: ["R", "Python", "ML"] },
+  { name: "Foodpairing", years: "2016–2017", role: "Data science intern", scope: 1,
+    did: ["Text mining food data at scale"], tags: ["Python", "MongoDB", "Text"] },
+  { name: "NYU", years: "2016–2017", role: "Spatial data analyst", scope: 1,
+    did: ["Data pipelines and map dashboards for a research team"], tags: ["APIs", "GeoJSON", "Mapbox"] },
+  { name: "Estée Lauder", years: "2017–2018", role: "Data analyst", scope: 2,
+    did: ["Data quality reports and live dashboards"], tags: ["SQL", "Tableau", "R"] },
+  { name: "WeWork", years: "2018–2020", role: "Market intelligence analyst", scope: 2,
+    did: ["Market data across 200+ cities", "An occupancy index for real estate markets"], tags: ["SQL", "PostGIS", "Tableau"] },
+  { name: "LinkedIn", years: "2020–now", role: "Senior data scientist", scope: 4,
+    did: ["Data analyst · 2020", "Data scientist · 2022", "Senior data scientist · 2023"], tags: ["Experiments", "Product", "Python"] },
+  { name: "UpHonest", years: "2023–now", role: "VC scout, on the side", scope: 0, side: true,
+    did: ["Spotting early-stage startups"], tags: ["Startups"] }
 ];
-const stars = j => "★".repeat(Math.floor(j)) + (j % 1 ? "½" : "") + "☆".repeat(5 - Math.ceil(j));
 const pathEl = document.getElementById("path"), stopEl = document.getElementById("stop");
-let stopI = CAREER.findIndex(c => !c.future && /now/.test(c.years)); if (stopI < 0) stopI = 0;
+let stopI = CAREER.findIndex(c => !c.side && /now/.test(c.years)); if (stopI < 0) stopI = 0;
 let pathMode = null;
 function drawPath(force) {
   if (!pathEl.clientWidth) return; const tall = pathEl.clientWidth < 620; if (tall === pathMode && !force) return; pathMode = tall;
-  const n = CAREER.length, W0 = tall ? 360 : 1100, H0 = tall ? 70 + n * 150 : 250;
-  const pts = CAREER.map((_, i) => tall ? [i % 2 ? 230 : 130, 90 + i * 150] : [90 + i * (W0 - 180) / (n - 1), 130 + (i % 2 ? -22 : 22)]);
-  let d = tall ? `M ${pts[0][0]} 10` : `M 10 ${pts[0][1] + 10}`;
-  pts.forEach(([x, y], i) => { const [px, py] = i ? pts[i - 1] : (tall ? [pts[0][0], 10] : [10, pts[0][1] + 10]);
+  const main = CAREER.filter(c => !c.side), n = main.length;
+  const W0 = tall ? 360 : 1300, H0 = tall ? 90 + n * 150 + 40 : 280;
+  const mp = main.map((_, i) => tall ? [i % 2 ? 230 : 130, 90 + i * 150] : [90 + i * (W0 - 360) / (n - 1), 150 + (i % 2 ? -22 : 22)]);
+  const [lx, ly] = mp[n - 1];
+  let mi = 0; const pts = CAREER.map(c => c.side ? (tall ? [lx + 120, ly + 130] : [lx + 150, ly - 70]) : mp[mi++]);
+  let d = tall ? `M ${mp[0][0]} 10` : `M 10 ${mp[0][1] + 10}`;
+  mp.forEach(([x, y], i) => { const [px, py] = i ? mp[i - 1] : (tall ? [mp[0][0], 10] : [10, mp[0][1] + 10]);
     d += tall ? ` C ${px} ${(py + y) / 2}, ${x} ${(py + y) / 2}, ${x} ${y}` : ` C ${(px + x) / 2} ${py}, ${(px + x) / 2} ${y}, ${x} ${y}`; });
-  const [lx, ly] = pts[n - 1]; d += tall ? ` C ${lx} ${ly + 50}, ${lx - 40} ${H0 - 20}, ${lx - 40} ${H0}` : ` C ${lx + 60} ${ly}, ${W0 - 40} ${ly - 20}, ${W0} ${ly - 20}`;
   let g = `<path d="${d}" fill="none" stroke="var(--hair)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+  CAREER.forEach((c, i) => { if (!c.side) return; const [sx, sy] = pts[i];
+    const bd = tall ? `M ${lx} ${ly} C ${lx} ${ly + 80}, ${sx} ${sy - 60}, ${sx} ${sy}` : `M ${lx} ${ly} C ${lx + 70} ${ly}, ${sx - 60} ${sy}, ${sx} ${sy}`;
+    g += `<path d="${bd}" fill="none" stroke="var(--hair)" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>`; });
   CAREER.forEach((c, i) => {
-    const [x, y] = pts[i], rx = 34 + c.scope * 9, ry = 18 + c.scope * 4;
+    const [x, y] = pts[i], rx = c.side ? 26 : 34 + c.scope * 8, ry = c.side ? 14 : 18 + c.scope * 4;
     const wob = `M ${x - rx} ${y} C ${x - rx} ${y - ry * 1.15}, ${x + rx * .85} ${y - ry * 1.1}, ${x + rx} ${y - ry * .15} C ${x + rx * 1.08} ${y + ry * .95}, ${x - rx * .75} ${y + ry * 1.15}, ${x - rx} ${y} Z`;
     const big = tall ? 'style="font-size:15px"' : "", yt = tall ? 'style="font-size:12px"' : "";
-    g += `<g class="stone${c.future ? " future" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(c.years)}">
-      <text class="yr" x="${x}" y="${y - ry - 32}" text-anchor="middle" ${yt}>${esc(c.years)}</text>
-      <text class="rt" x="${x}" y="${y - ry - 14}" text-anchor="middle" ${yt}>${c.future ? "· · ·" : stars(c.joy)}</text>
+    g += `<g class="stone${c.side ? " side" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.name)}, ${esc(c.role)}, ${esc(c.years)}">
+      <text class="yr" x="${x}" y="${y - ry - 14}" text-anchor="middle" ${yt}>${esc(c.years)}</text>
       <path class="rock" d="${wob}"/>
-      <text class="in" x="${x}" y="${y + 3}" text-anchor="middle">${String(i + 1).padStart(2, "0")}</text>
-      <text class="nm" x="${x}" y="${y + ry + 26}" text-anchor="middle" ${big}${c.guess ? ' text-decoration="underline"' : ""}>${esc(c.name)}</text>
+      <text class="in" x="${x}" y="${y + 3}" text-anchor="middle">${c.side ? "+" : String(i + 1).padStart(2, "0")}</text>
+      <text class="nm" x="${x}" y="${y + ry + 22}" text-anchor="middle" ${big}>${esc(c.name)}</text>
     </g>`;
   });
   pathEl.innerHTML = `<svg viewBox="0 0 ${W0} ${H0}" style="${tall ? "min-width:0;max-width:420px;margin:0 auto" : ""}">${g}</svg>`;
@@ -878,11 +884,9 @@ drawPath(); new ResizeObserver(drawPath).observe(pathEl);
 function showStop(i) {
   stopI = i; const c = CAREER[i];
   document.querySelectorAll(".stone").forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-  stopEl.innerHTML = `<div class="stop-top"><div><div class="mono soft">Stop ${String(i + 1).padStart(2, "0")} · ${esc(c.years)}</div><h3${G(c)}>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div><div class="tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
-    <div class="scores mono soft">${c.future ? "<div>Coming next</div>" : `<div>Enjoyed <b>${stars(c.joy)}</b></div>`}<div>Scope <b>${"●".repeat(c.scope)}${"○".repeat(5 - c.scope)}</b></div></div></div>
-    <div class="stop-cols"><div><h4>Why I went</h4><p${G(c)}>${esc(c.why)}</p></div><div><h4>${c.future ? "How I'm getting there" : "What I did"}</h4><ul>${c.did.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div class="learn"><h4>What I learned</h4><ul>${c.learned.map(x => `<li${G(c)}>${esc(x)}</li>`).join("")}</ul></div></div>
-    <div class="stop-nav"><button data-d="-1" ${i ? "" : "disabled"}>← Previous stop</button><button data-d="1" ${i < CAREER.length - 1 ? "" : "disabled"}>Next stop →</button></div>`;
+  stopEl.innerHTML = `<div class="stop-top"><div><div class="mono soft">${c.side ? "Side branch" : "Stop " + String(i + 1).padStart(2, "0")} · ${esc(c.years)}</div><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div><div class="tags">${(c.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></div></div>
+    <div class="stop-cols one"><div><h4>What I did</h4><ul>${c.did.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+    <div class="stop-nav"><button data-d="-1" ${i ? "" : "disabled"}>← Previous</button><button data-d="1" ${i < CAREER.length - 1 ? "" : "disabled"}>Next →</button></div>`;
 }
 pathEl.addEventListener("click", e => { const s = e.target.closest(".stone"); if (s) showStop(+s.dataset.i); });
 pathEl.addEventListener("keydown", e => { const s = e.target.closest(".stone"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showStop(+s.dataset.i); } });
