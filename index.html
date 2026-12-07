@@ -237,33 +237,63 @@ body { transition:background-color .6s; }
 .exp { background:var(--tile); border:1px solid var(--hair); border-radius:20px; padding:22px; margin-bottom:16px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; position:relative; overflow:hidden; }
 .exp::before { content:""; position:absolute; inset:0 auto 0 0; width:5px; background:var(--tomato); }
 .exp .no { color:var(--tomato); }
-.ops { display:block; padding:clamp(22px,4vw,44px); }
-.ops-head { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:36px; align-items:start; }
-.exp.ops h3 { max-width:460px; font-size:clamp(28px,4vw,42px); }
-.ops .q { max-width:430px; margin-top:16px; font-size:26px; }
-.ops-intro { margin-top:18px; max-width:52ch; color:var(--soft); }
-.ops-status { margin:18px 0 0; color:var(--soft); }
-.ops-map { text-align:center; padding:22px 16px; border:1px solid var(--hair); border-radius:14px; background:radial-gradient(var(--hair) .7px,transparent .8px); background-size:14px 14px; }
-.ops-map .node { display:block; width:fit-content; max-width:100%; margin:auto; border:1px solid var(--hair); background:var(--tile); border-radius:8px; padding:10px 18px; }
-.ops-map .node b { display:block; font-weight:500; }
-.ops-map .node small { color:var(--soft); font-size:12px; }
-.ops-map .coordinator { border-color:var(--tomato); }
-.ops-connector { height:24px; width:1px; margin:auto; background:var(--tomato); }
-.ops-roles { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
-.ops-roles span { background:var(--tile); border:1px solid var(--hair); border-radius:6px; padding:5px 9px; font-size:12px; }
-.ops-map figcaption { margin-top:18px; color:var(--soft); font-size:12px; }
-.ops-bottom { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:36px; margin-top:30px; padding-top:24px; border-top:1px solid var(--hair); }
-.ops h4 { font:500 11px 'IBM Plex Mono',monospace; letter-spacing:.09em; text-transform:uppercase; color:var(--soft); margin-bottom:12px; }
-.ops details { border-bottom:1px solid var(--hair); padding:12px 0; }
-.ops summary { cursor:pointer; font-weight:500; }
-.ops summary:focus-visible { outline:2px solid var(--tomato); outline-offset:5px; border-radius:2px; }
-.ops details p { color:var(--soft); font-size:14px; margin:10px 0 0; max-width:54ch; }
-.ops .ops-trace { font:400 11px/1.8 'IBM Plex Mono',monospace; color:var(--tomato); }
-.ops-notes { margin:0; padding:0; list-style:none; }
-.ops-notes li { padding-left:15px; border-left:1px solid var(--hair); margin-bottom:16px; font-size:14px; color:var(--soft); }
-.ops-notes b { display:block; color:var(--ink); font-weight:500; margin-bottom:3px; }
-.ops-foot { margin-top:24px; padding-top:16px; border-top:1px solid var(--hair); font-size:12px; color:var(--soft); }
-@media (max-width:700px) { .ops-head,.ops-bottom { grid-template-columns:1fr; gap:24px; } }
+/* ---------- meet my AI crew ---------- */
+.crewcard { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:18px; align-items:center; color:inherit; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+.crewcard:hover { transform:translateY(-2px); box-shadow:0 8px 24px -14px var(--ink); }
+.crewcard:focus-visible { outline:2px solid var(--tomato); outline-offset:3px; }
+.crewcard.exp .q { font:400 15px/1.5 'Inter Tight',sans-serif; color:var(--soft); margin-top:6px; }
+.cc-facts { margin-top:12px; }
+.cc-go { display:inline-block; margin-top:12px; color:var(--tomato); font-weight:500; font-size:14px; }
+.cc-art svg { width:100%; height:auto; display:block; max-height:150px; }
+.crew-g { cursor:pointer; outline:none; }
+.crew-in { transition:transform .25s ease; }
+.crew-g:hover .crew-in, .crew-g.on .crew-in { transform:translateY(-6px); }
+.crew-g:focus-visible { outline:none; } .crew-g:focus-visible .bd { stroke:var(--tomato); stroke-width:4; }
+.crew-g text { font:500 13px 'Inter Tight',sans-serif; fill:var(--soft); }
+.crew-g.on text { fill:var(--tomato); }
+.crew-art .ln { stroke:var(--ink); }
+@media (prefers-reduced-motion: no-preference) { .crew-art .eye { animation:blink 6s infinite; transform-box:fill-box; transform-origin:center; } .crew-art .bob { animation:bob 3.2s ease-in-out infinite; transform-box:fill-box; } }
+@keyframes blink { 0%,95%,100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
+@keyframes bob { 50% { transform:translateY(-3px); } }
+/* page */
+.crewpage { max-width:980px; margin:0 auto; }
+.crewpage .back { display:inline-block; margin-top:26px; color:var(--soft); text-decoration:none; font-size:14px; }
+.cp-head { margin-top:14px; }
+.cp-head .no { color:var(--tomato); }
+.cp-head h1 { font:400 clamp(32px,5vw,52px)/.95 'Archivo Black'; letter-spacing:-.04em; margin-top:6px; }
+.cp-head .q { font-size:16px; color:var(--soft); margin-top:8px; }
+.cp-stage { margin:22px 0 0; background:var(--tile); border:1px solid var(--hair); border-radius:18px; padding:16px 16px 12px; text-align:center; }
+.cp-stage svg { width:100%; height:auto; display:block; }
+.cp-pick { text-align:left; display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:baseline; border-top:1px solid var(--hair); padding-top:12px; margin-top:6px; }
+.cp-pick b { font-weight:600; font-size:15px; }
+.cp-pick .job { font-size:14px; color:var(--soft); }
+.cp-pick q { grid-column:1/-1; font-size:15px; quotes:"“" "”"; }
+.cp-stage figcaption { margin-top:8px; }
+.cp-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px 40px; margin-top:34px; }
+.cp-grid h2 { font-size:15px; font-weight:600; margin-bottom:10px; }
+.cast, .runs { width:100%; border-collapse:collapse; font-size:13.5px; }
+.cast td, .runs td { border-top:1px solid var(--hair); padding:7px 8px 7px 0; vertical-align:top; }
+.cast td:first-child { font-weight:600; white-space:nowrap; }
+.cast td:nth-child(2) { color:var(--soft); white-space:nowrap; }
+.souls { display:grid; gap:10px; }
+.souls blockquote { margin:0; border-left:2px solid var(--tomato); padding:1px 0 1px 12px; font-size:14px; }
+.souls cite { display:block; font-size:12.5px; color:var(--soft); font-style:normal; margin-top:2px; }
+.runs .when { color:var(--soft); white-space:nowrap; }
+.runs .what b { font-weight:600; } .runs .what small { display:block; color:var(--soft); font-size:12.5px; }
+.st { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; color:var(--soft); white-space:nowrap; }
+.st::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--c); }
+.st.ok { --c:#2f9e6b; } .st.bad { --c:var(--tomato); } .st.wait { --c:var(--soft); }
+.hand { margin-top:12px; font-size:13px; color:var(--soft); } .hand b { color:var(--ink); font-weight:500; }
+.evo { list-style:none; padding:0; margin:0; border-left:1px solid var(--hair); font-size:13.5px; }
+.evo li { position:relative; padding:0 0 12px 16px; }
+.evo li::before { content:""; position:absolute; left:-4px; top:6px; width:7px; height:7px; border-radius:50%; background:var(--bg); border:1px solid var(--tomato); }
+.evo .d { color:var(--soft); margin-right:8px; display:inline-block; min-width:62px; }
+.cp-foot { margin-top:34px; padding-top:12px; border-top:1px solid var(--hair); font-size:12.5px; }
+@media (max-width:760px) { .crewcard, .cp-grid { grid-template-columns:1fr; } .cc-art { order:-1; } .cp-pick { grid-template-columns:1fr auto; } .cp-pick .job { grid-column:1/-1; order:3; } }
+.cp-head .no { font:500 12.5px 'Inter Tight',sans-serif; letter-spacing:0; text-transform:none; }
+.crewcard .no { font:500 12.5px 'Inter Tight',sans-serif; letter-spacing:0; text-transform:none; }
+.crewcard h3 { margin-top:4px; }
+.cc-facts { font-size:13px; color:var(--soft); }
 .exp h3 { font:400 28px/1.05 'Archivo Black'; letter-spacing:-.04em; margin-top:6px; }
 .exp .q { font:italic 400 22px/1.2 'Instrument Serif',serif; margin-top:8px; }
 .exp dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin-top:14px; font-size:14px; }
@@ -528,58 +558,56 @@ footer.f a { color:var(--ink); }
     <div class="ph"><h1>Life <em>taste</em></h1><p>Small experiments I run on my own life, and the muses behind them.</p></div>
     <div class="chips" id="lchips"></div>
     <div id="exploreSec"><div class="sech"><h2>Experiments</h2><span class="mono soft">Side projects · lab notebook</span></div>
-    <article class="exp ops" aria-labelledby="ops-title">
-      <div class="ops-head">
-        <div>
-          <div class="no mono">Field notes · Personal systems</div>
-          <h3 id="ops-title">Personal AI<br>Operations System</h3>
-          <p class="q">Can a small team of AI specialists help me follow through on my ideas?</p>
-          <p class="ops-intro">My interests tend to multiply faster than my time. I’m using OpenClaw to give research, learning, planning and creative work a place to continue beyond a single chat. One coordinator, seven specialist roles, and me making the decisions.</p>
-          <p class="ops-status mono">Ongoing experiment · Built with OpenClaw</p>
-        </div>
-        <figure class="ops-map">
-          <div class="node"><b>Me</b><small>Intent, judgment, approval</small></div>
-          <div class="ops-connector" aria-hidden="true"></div>
-          <div class="node coordinator"><b>The coordinator</b><small>Scope the task · bring the pieces together</small></div>
-          <div class="ops-connector" aria-hidden="true"></div>
-          <div class="ops-roles" aria-label="Seven specialist roles"><span>Research</span><span>Coding</span><span>Knowledge</span><span>Capital</span><span>Planning</span><span>Learning</span><span>Creative</span></div>
-          <figcaption>Specialists return evidence and next steps.<br>Notes carry context into the next session.</figcaption>
-        </figure>
+    <a class="exp crewcard" href="#/life/crew" aria-label="Meet my AI crew: open the full story">
+      <div class="cc-txt">
+        <div class="no mono">Experiment 01 · Ongoing</div>
+        <h3>Meet my AI crew</h3>
+        <p class="q">Eight AI agents, each with a name, a job and a soul file.</p>
+        <p class="cc-facts">8 agents · 4 routines · since Mar 2026</p>
+        <span class="cc-go">Meet the crew →</span>
       </div>
-      <div class="ops-bottom">
-        <section aria-labelledby="ops-workflows">
-          <h4 id="ops-workflows">Inside the experiment</h4>
-          <details open>
-            <summary>Give each handoff a clear job</summary>
-            <p class="ops-trace">Question → research → synthesis → my review</p>
-            <p>An illustrative research flow: define the question, gather sources, separate evidence from interpretation, then bring back a brief I can evaluate. More agents are useful only when the handoff is worth the overhead.</p>
-          </details>
-          <details>
-            <summary>Turn an interest into a practice</summary>
-            <p class="ops-trace">Learning goal → practice plan → schedule → review</p>
-            <p>A workflow I’m exploring: a learning specialist shapes the practice, a planning specialist helps it fit into the week, and I decide what is realistic. The interesting test is whether I actually follow through.</p>
-          </details>
-          <details>
-            <summary>Keep the thread between sessions</summary>
-            <p class="ops-trace">Work → decision note → next action → next session</p>
-            <p>Project records keep the goal, decisions and next action outside the chat. Private notes and deliberately shared context stay separate. The aim is to pick up the work without rebuilding its history.</p>
-          </details>
-        </section>
-        <section aria-labelledby="ops-notebook">
-          <h4 id="ops-notebook">Lab notebook</h4>
-          <ul class="ops-notes">
-            <li><b>In place</b>A coordinator, specialist roles, explicit handoff rules, persistent project notes and recurring maintenance routines.</li>
-            <li><b>A design choice</b>Research and drafts can move ahead within scope. Publishing, sending messages and consequential decisions stay under human oversight.</li>
-            <li><b>Still testing</b>When does specialization improve the result, and when does it just add coordination? I’m not claiming measured time savings yet.</li>
-            <li><b>Next observation</b>Follow a task from question to reviewed output. Note repeated context, corrections and whether the next action actually happens.</li>
-          </ul>
-        </section>
-      </div>
-      <p class="ops-foot">Public field notes, December 2026. The map describes my setup; the workflow examples are illustrative, not a live view of private tasks.</p>
-    </article>
+      <div class="cc-art" data-crew-art="mini"></div>
+    </a>
     <div id="lab"></div></div>
     <div id="collectSec"><div class="sech"><h2>Muses</h2><span class="mono soft">What inspires me · always growing</span></div>
     <div class="coll" id="coll"></div></div>
+  </section>
+
+  <!-- ================= LIFE · AI CREW ================= -->
+  <section class="view lv crewpage" id="v-crew" hidden>
+    <a class="back" href="#/life">← Life</a>
+    <div class="cp-head">
+      <div class="no mono">Experiment 01 · Ongoing · Built with OpenClaw</div>
+      <h1>Meet my AI crew</h1>
+      <p class="q">What if my side projects had a small team, not just one more chat?</p>
+    </div>
+
+    <figure class="cp-stage">
+      <div data-crew-art="full"></div>
+      <div class="cp-pick" id="crewPick" aria-live="polite"></div>
+      <figcaption class="soft" style="font-size:12.5px">Tap anyone</figcaption>
+    </figure>
+
+    <div class="cp-grid">
+      <section>
+        <h2>The cast</h2>
+        <table class="cast"><tbody id="crewCast"></tbody></table>
+      </section>
+      <section>
+        <h2>Their character</h2>
+        <div class="souls" id="crewSouls"></div>
+      </section>
+      <section>
+        <h2>Our work together</h2>
+        <table class="runs"><tbody id="crewRuns"></tbody></table>
+        <p class="hand"><b>Every handoff carries</b> the goal, the output wanted, evidence, limits. <b>Every return</b> brings the result, proof, open questions, next step.</p>
+      </section>
+      <section>
+        <h2>How the crew evolved</h2>
+        <ol class="evo" id="crewEvo"></ol>
+      </section>
+    </div>
+    <p class="cp-foot soft">From my OpenClaw files, December 2026 · Quotes are real · Status as of Dec 2</p>
   </section>
 
   <footer class="f mono soft">
@@ -816,7 +844,7 @@ function renderLife() {
   document.getElementById("collectSec").hidden = lTheme === "experiments";
   const xs = LAB;
   document.getElementById("lab").innerHTML = xs.map((x, i) => `<article class="exp"><div>
-      <div class="no mono">Experiment ${String(i + 1).padStart(2, "0")}</div>
+      <div class="no mono">Experiment ${String(i + 2).padStart(2, "0")}</div>
       <h3${G(x)}>${esc(x.project)}</h3><div class="q"${G(x)}>${esc(x.q)}</div>
       <dl><dt>Method</dt><dd${G(x)}>${esc(x.method)}</dd></dl>
       <div class="prog"><span class="mono soft">Progress</span><span class="bar"><i style="width:${x.progress * 100}%"></i></span><span class="mono soft">${Math.round(x.progress * 100)}%</span></div>
@@ -824,6 +852,217 @@ function renderLife() {
       <div class="log"><h4>Lab notebook</h4>${x.log.map(([d, t]) => `<div class="e"><div class="d">${esc(d)}</div><div class="t"${G(x)}>${esc(t)}</div></div>`).join("")}</div></article>`).join("");
 }
 document.getElementById("lchips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lTheme = b.dataset.t || null; renderLife(); } });
+
+// ---------- meet my AI crew ----------
+// Everything here comes from my OpenClaw files (FLEET.md, IDENTITY.md, SOUL.md, scheduler), Dec 2026.
+// Original chibi cartoons. Hero looks are fan-style nods; no studio art or logos.
+const CREW = [
+  { id: "muse",       name: "Muse",       job: "Design",    color: "#e8dcc4", why: "Makes my designs and content beautiful.", soul: "Favor specific hooks, useful stories, honest product claims." },
+  { id: "neurospark", name: "NeuroSpark", job: "Learning",  color: "#f7c96b", why: "Turns curiosity into practice.",         soul: "You do not optimize for information consumption." },
+  { id: "spiderman",  name: "Spiderman",  job: "Research",  color: "#d33a32", why: "Finds the signal in a noisy feed.",      soul: "Accurate rather than reactive." },
+  { id: "batman",     name: "Batman",     job: "Coordinator", color: "#4a4f5c", why: "One front door. Scopes, hands off, pulls it together.", soul: "Have opinions." },
+  { id: "ironman",    name: "Ironman",    job: "Capital",   color: "#c8352b", why: "Decision support for investing. I decide.", soul: "You do not chase hype." },
+  { id: "anchor",     name: "Anchor",     job: "Life",      color: "#3f9f94", why: "Plans the week around real energy.",     soul: "Energy > time (energy is the real constraint)." },
+  { id: "xman",       name: "X-man",      job: "Coding",    color: "#f2c53d", why: "Builds and fixes the small tools.",      soul: "Prefer minimal, safe changes." },
+  { id: "nebula",     name: "Nebula",     job: "Knowledge", color: "#4a5ab8", why: "Keeps a second brain that remembers.",   soul: "You do not merely store information." }
+];
+// One cartoon per crew member: a little person, 120 x 150 box, feet at y=134.
+const INK = "var(--ink)", CREAM = "#fff7ea", HAIR = "#2c2a3a";
+const METAL = "#e3e7ee", GLOW = "#7fe0ff";
+const EYES = `<rect x="39" y="43" width="42" height="25" rx="8" fill="#23253a" class="ln" stroke-width="2"/><g class="eye"><circle cx="51" cy="54" r="3.6" fill="${GLOW}"/><circle cx="69" cy="54" r="3.6" fill="${GLOW}"/></g>`;
+const SMILE = `<path d="M55 61 Q60 64.5 65 61" fill="none" stroke="${GLOW}" stroke-width="2" stroke-linecap="round"/><path d="M52 73 h16 M54 76 h12" stroke="var(--ink)" stroke-width="1.4" opacity=".45" stroke-linecap="round"/>`;
+const HAIRCAP = "";
+function person(c, o = {}) {
+  const leg = o.leg || METAL, hand = o.hand || "#c3c8d2", arm = o.arm || METAL;
+  return `<ellipse cx="60" cy="137" rx="30" ry="4.5" fill="var(--ink)" opacity=".08"/>
+  ${o.back || ""}
+  <rect x="47" y="116" width="10" height="14" fill="${leg}" class="ln" stroke-width="2.2"/><rect x="63" y="116" width="10" height="14" fill="${leg}" class="ln" stroke-width="2.2"/>
+  <rect x="41" y="128" width="17" height="8" rx="3" fill="#5b6475" class="ln" stroke-width="2"/><rect x="62" y="128" width="17" height="8" rx="3" fill="#5b6475" class="ln" stroke-width="2"/>
+  <rect class="bd ln" x="37" y="81" width="46" height="40" rx="9" fill="${c.color}" stroke-width="2.5"/>
+  ${o.torso === undefined ? `<rect x="49" y="89" width="22" height="12" rx="3" fill="${METAL}" class="ln" stroke-width="1.8"/><circle cx="55" cy="95" r="2" fill="#2f9e6b"/><circle cx="61" cy="95" r="2" fill="#f2c53d"/><circle cx="67" cy="95" r="2" fill="#e0362c"/>` : o.torso}
+  <path d="M40 88 Q29 100 33 113 M80 88 Q91 100 87 113" fill="none" class="ln" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 88 Q29 100 33 113 M80 88 Q91 100 87 113" fill="none" stroke="${arm}" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="31.5" cy="100" r="3.6" fill="#9aa2b1" class="ln" stroke-width="1.6"/><circle cx="88.5" cy="100" r="3.6" fill="#9aa2b1" class="ln" stroke-width="1.6"/>
+  <circle cx="33" cy="115" r="5" fill="${hand}" class="ln" stroke-width="2"/><circle cx="87" cy="115" r="5" fill="${hand}" class="ln" stroke-width="2"/>
+  ${o.behindHead || ""}
+  ${o.antenna === false ? "" : `<path d="M60 32 V20" class="ln" stroke-width="2.4"/>${o.antenna || `<circle class="bob" cx="60" cy="18" r="4" fill="${c.color}" class="ln" stroke-width="2"/>`}`}
+  <rect x="29" y="47" width="7" height="15" rx="2.5" fill="#9aa2b1" class="ln" stroke-width="2"/><rect x="84" y="47" width="7" height="15" rx="2.5" fill="#9aa2b1" class="ln" stroke-width="2"/>
+  <rect x="35" y="32" width="50" height="48" rx="13" fill="${o.skin || METAL}" class="ln" stroke-width="2.5"/>
+  ${o.face === undefined ? EYES + SMILE : o.face}
+  ${o.top === undefined ? HAIRCAP : o.top}
+  ${o.props || ""}`;
+}
+const CREW_ART = {
+  batman: c => person(c, { antenna: false, hand: "#2a2d38", arm: "#3a3e4a", leg: "#3a3e4a",
+    back: `<path d="M41 84 Q14 116 20 134 L100 134 Q106 116 79 84 Z" fill="#1b1d26" class="ln" stroke-width="2.5" stroke-linejoin="round"/>`,
+    torso: `<rect x="36" y="104" width="48" height="6" rx="2" fill="#f2c53d" class="ln" stroke-width="1.8"/>`,
+    face: "",
+    top: `<path d="M36 62 Q34 41 40 36 L42 17 L51 32 Q60 29 69 32 L78 17 L80 36 Q86 41 84 62 Q74 56 60 57 Q46 56 36 62 Z" fill="#2a2d38" class="ln" stroke-width="2.4" stroke-linejoin="round"/>
+      <path class="eye" d="M44 47 L55 50.5 L46 53.5 Z M76 47 L65 50.5 L74 53.5 Z" fill="#fff"/>
+      <path d="M54 69 Q60 66 66 69" fill="none" class="ln" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M84 54 Q86 70 72 72" fill="none" class="ln" stroke-width="2"/><circle cx="71" cy="72" r="2.4" fill="#f2c53d" class="ln" stroke-width="1.4"/>`,
+    props: `<rect x="84" y="96" width="28" height="24" rx="3" fill="#23253a" class="ln" stroke-width="2.2"/>
+      <circle cx="91" cy="108" r="3" fill="#f2c53d"/><path d="M94 108 L103 101 M94 108 H103 M94 108 L103 115" stroke="#7fe0ff" stroke-width="1.4"/>
+      <circle cx="105" cy="101" r="2.2" fill="#7fe0ff"/><circle cx="105" cy="108" r="2.2" fill="#7fe0ff"/><circle cx="105" cy="115" r="2.2" fill="#7fe0ff"/>
+      <circle cx="87" cy="114" r="5" fill="#2a2d38" class="ln" stroke-width="2"/>
+      <g transform="translate(0 12)"><g class="bob"><path d="M88 10 h22 q4 0 4 4 v10 q0 4 -4 4 h-14 l-6 5 v-5 h-2 q-4 0 -4 -4 v-10 q0 -4 4 -4 Z" fill="${CREAM}" class="ln" stroke-width="2"/><text x="99" y="24" text-anchor="middle" style="font:700 12px 'Inter Tight';fill:#e0362c;text-transform:none;letter-spacing:0">!</text></g></g>` }),
+  spiderman: c => person(c, { antenna: false, skin: c.color, hand: c.color, leg: "#2c4fae",
+    torso: `<path d="M35 106 Q60 112 85 106 L86 120 Q60 127 34 120 Z" fill="#2c4fae" class="ln" stroke-width="2.2"/><path d="M60 80 V104 M48 84 L60 92 L72 84" fill="none" stroke="#7a1d18" stroke-width="1.2" opacity=".6"/>`,
+    face: `<path d="M60 32 V80 M37 50 Q60 60 83 50 M38 66 Q60 74 82 66 M44 36 Q60 46 76 36 M60 56 L38 44 M60 56 L82 44 M60 56 L40 70 M60 56 L80 70" fill="none" stroke="#7a1d18" stroke-width="1.2" opacity=".7"/>
+      <g class="eye"><path d="M43 47 Q54 46 57 60 Q46 62 43 47 Z" fill="#fff" class="ln" stroke-width="3" stroke-linejoin="round"/><path d="M77 47 Q66 46 63 60 Q74 62 77 47 Z" fill="#fff" class="ln" stroke-width="3" stroke-linejoin="round"/></g>`,
+    top: "",
+    props: `<path d="M96 113 L108 127" class="ln" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="108" r="9" fill="#cfe6ff" fill-opacity=".8" class="ln" stroke-width="2.4"/>
+      <g class="bob"><path d="M86 6 L116 36 M116 6 L86 36 M101 4 V38 M84 21 H118" stroke="var(--soft)" stroke-width="1" opacity=".7"/><path d="M93 13 Q101 9 109 13 Q113 21 109 29 Q101 33 93 29 Q89 21 93 13 Z" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".7"/>
+        <rect x="88" y="10" width="11" height="8" rx="1" fill="${CREAM}" class="ln" stroke-width="1.3" transform="rotate(-12 93 14)"/><rect x="104" y="24" width="13" height="10" rx="1" fill="#fff3b0" class="ln" stroke-width="1.5"/><path d="M107 29 l2 2 l4 -4" fill="none" stroke="#2f9e6b" stroke-width="1.6" stroke-linecap="round"/></g>
+      <path d="M22 70 q3 -3 6 0 t6 0 M18 82 q3 -3 6 0 t6 0" fill="none" stroke="var(--soft)" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>` }),
+  ironman: c => person(c, { antenna: false, skin: c.color, hand: "#e8b53a", leg: c.color,
+    torso: `<circle cx="60" cy="96" r="8" fill="#c9f6ff" opacity=".5"/><circle cx="60" cy="96" r="5" fill="#e9fdff" class="ln" stroke-width="2"/>`,
+    face: `<path d="M40 48 Q40 37 60 37 Q80 37 80 48 L78 68 Q70 79 60 79 Q50 79 42 68 Z" fill="#e8b53a" class="ln" stroke-width="2.2" stroke-linejoin="round"/>
+      <path class="eye" d="M45 53 H56 L55 58 H47 Z M75 53 H64 L65 58 H73 Z" fill="#c9f6ff" class="ln" stroke-width="1.5"/>
+      <path d="M54 70 H66 M60 37 V44" class="ln" stroke-width="2" stroke-linecap="round"/>`,
+    top: "",
+    props: `<rect x="86" y="102" width="26" height="20" rx="3" fill="${CREAM}" class="ln" stroke-width="2.2"/><path d="M90 117 L96 111 L101 114 L108 106" fill="none" stroke="#2f9e6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 98 L24 94 L36 98 Q36 114 24 120 Q12 114 12 98 Z" fill="#e8b53a" class="ln" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="106" r="5" fill="#fff3b0" class="ln" stroke-width="1.6"/><path d="M24 103 v6" stroke="#c98a1e" stroke-width="1.6" stroke-linecap="round"/>` }),
+  anchor: c => `<ellipse cx="61" cy="137" rx="28" ry="4.5" fill="var(--ink)" opacity=".08"/>
+    <path d="M53 100 V128 M69 100 V128" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="50" cy="131" rx="8" ry="4.5" fill="#2c2a3a" class="ln" stroke-width="2"/><ellipse cx="72" cy="131" rx="8" ry="4.5" fill="#2c2a3a" class="ln" stroke-width="2"/>
+    <path d="M35 70 Q24 84 28 100 M87 70 Q98 82 94 98" fill="none" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="38" y="33" width="50" height="70" rx="5" fill="#e9e3d6" class="ln" stroke-width="2"/>
+    <rect class="bd ln" x="34" y="30" width="54" height="70" rx="5" fill="${CREAM}" stroke-width="2.6"/>
+    <path d="M34 35 Q34 30 39 30 H83 Q88 30 88 35 V46 H34 Z" fill="${c.color}" class="ln" stroke-width="2.4"/>
+    <rect x="45" y="23" width="5" height="12" rx="2.5" fill="#9aa2b1" class="ln" stroke-width="1.8"/><rect x="72" y="23" width="5" height="12" rx="2.5" fill="#9aa2b1" class="ln" stroke-width="1.8"/>
+    <path d="M61 34 v8 M58 35.5 h6 M57 39 q4 5 8 0" fill="none" stroke="${CREAM}" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="eye"><circle cx="53" cy="57" r="3.4" fill="#23253a"/><circle cx="69" cy="57" r="3.4" fill="#23253a"/></g><circle cx="54.1" cy="55.9" r="1.1" fill="#fff"/><circle cx="70.1" cy="55.9" r="1.1" fill="#fff"/>
+    <path d="M56 63 Q61 67 66 63" fill="none" class="ln" stroke-width="2.1" stroke-linecap="round"/>
+    <rect x="40" y="72" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="49" y="72" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="58" y="72" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="67" y="72" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="76" y="72" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="40" y="80" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="49" y="80" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="58" y="80" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="67" y="80" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="76" y="80" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="40" y="88" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="49" y="88" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="58" y="88" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="67" y="88" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><rect x="76" y="88" width="7" height="6" rx="1" fill="none" stroke="var(--soft)" stroke-width="1" opacity=".55"/><path d="M41 75 l2 2 l3 -4 M50 75 l2 2 l3 -4 M59 75 l2 2 l3 -4 M41 83 l2 2 l3 -4 M50 83 l2 2 l3 -4" fill="none" stroke="#2f9e6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="71.5" cy="91" r="2.4" fill="#f2c53d"/>
+    <circle cx="28" cy="102" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <rect x="90" y="92" width="24" height="14" rx="3" fill="${CREAM}" class="ln" stroke-width="2.2"/><rect x="114" y="96" width="3" height="6" rx="1" fill="#23253a"/>
+    <rect x="93.5" y="95" width="5" height="8" rx="1" fill="#2f9e6b"/><rect x="100" y="95" width="5" height="8" rx="1" fill="#2f9e6b"/><rect x="106.5" y="95" width="5" height="8" rx="1" fill="#2f9e6b" opacity=".35"/>
+    <circle cx="94" cy="100" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <g class="bob"><circle cx="104" cy="28" r="6" fill="#f2c53d" class="ln" stroke-width="1.6"/><path d="M104 17 v3 M104 36 v3 M93 28 h3 M112 28 h3 M96 20 l2 2 M110 34 l2 2 M112 20 l-2 2 M96 36 l2 -2" stroke="#e8a317" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  neurospark: c => `<ellipse cx="62" cy="137" rx="28" ry="4.5" fill="var(--ink)" opacity=".08"/>
+    <path d="M54 96 V128 M70 96 V128" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="51" cy="131" rx="8" ry="4.5" fill="#e0362c" class="ln" stroke-width="2"/><ellipse cx="73" cy="131" rx="8" ry="4.5" fill="#e0362c" class="ln" stroke-width="2"/>
+    <path d="M34 76 Q24 90 30 104 M92 76 Q96 96 89 108" fill="none" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="30" cy="106" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <path class="bd ln" d="M30 70 Q21 54 34 45 Q32 28 49 29 Q55 16 69 23 Q84 19 87 34 Q102 38 97 54 Q106 67 95 77 Q97 94 80 95 Q70 105 58 99 Q43 105 37 93 Q20 90 30 70 Z" fill="${c.color}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M63 22 Q57 30 63 38 Q68 46 62 52 M62 80 Q57 88 62 98" fill="none" stroke="#c98a1e" stroke-width="2.4" stroke-linecap="round"/><path d="M38 52 q5 -6 11 -1 q4 4 9 0 M70 52 q5 -5 10 0 q4 4 9 -2 M30 66 q5 -3 9 1 M86 64 q5 -3 9 1 M36 82 q5 5 11 1 q4 -3 9 2 M68 84 q5 4 10 0 q4 -3 9 1 M45 36 q5 3 4 9 M78 32 q-4 4 -2 9" fill="none" stroke="#c98a1e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M37 43 Q62 26 90 40" fill="none" stroke="#e0362c" stroke-width="5" stroke-linecap="round"/>
+    <g class="eye"><circle cx="54" cy="64" r="3.8" fill="#23253a"/><circle cx="70" cy="64" r="3.8" fill="#23253a"/></g><circle cx="55.3" cy="62.7" r="1.2" fill="#fff"/><circle cx="71.3" cy="62.7" r="1.2" fill="#fff"/>
+    <ellipse cx="47" cy="72" rx="4" ry="2.4" fill="#ffb07c" opacity=".8"/><ellipse cx="77" cy="72" rx="4" ry="2.4" fill="#ffb07c" opacity=".8"/>
+    <path d="M56 73 Q62 79 68 73" fill="none" class="ln" stroke-width="2.3" stroke-linecap="round"/>
+    <rect x="86" y="96" width="30" height="25" rx="2" fill="#2f4a3a" stroke="#a8743a" stroke-width="3"/>
+    <path d="M90 116 h6 v-5 h6 v-5 h6 v-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="89" cy="110" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <path class="bob" d="M100 14 l-5 8 h4 l-3 7 l8 -10 h-4 l3 -5 Z M20 30 l-4 6 h3 l-2 5 l6 -7 h-3 l2 -4 Z" fill="#f2c53d" class="ln" stroke-width="1.4" stroke-linejoin="round"/>
+    <path class="bob" d="M14 60 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 Z" fill="#fff3b0" class="ln" stroke-width="1.3"/>`,
+  muse: c => `<ellipse cx="60" cy="137" rx="30" ry="4.5" fill="var(--ink)" opacity=".08"/>
+    <circle cx="58" cy="54" r="38" fill="#ffe7a8" opacity=".35"/><circle cx="58" cy="54" r="30" fill="#ffe7a8" opacity=".35"/>
+    <path class="bob" d="M14 40 l1.6 -4 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 Z M100 34 l1.3 -3.2 l1.3 3.2 l3.2 1.3 l-3.2 1.3 l-1.3 3.2 l-1.3 -3.2 l-3.2 -1.3 Z" fill="#fff3b0" class="ln" stroke-width="1.1"/>
+    <path d="M34 60 Q28 36 58 33 Q88 36 82 60 Q88 74 84 88 Q80 94 74 88 L44 88 Q38 94 34 88 Q28 74 34 60 Z" fill="#5a3b2e" class="ln" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="58" cy="30" r="9" fill="#5a3b2e" class="ln" stroke-width="2"/>
+    <path class="bd ln" d="M45 82 Q59 78 73 82 L87 128 Q59 135 31 128 Z" fill="#f6f1e7" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M45 82 L52 78 L59 84 Z" fill="#f6f1e7" class="ln" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M47 94 Q59 97 72 94 L72.6 97.5 Q59 100.5 46.4 97.5 Z" fill="#d9a53a" class="ln" stroke-width="1.2"/>
+    <path d="M33 124 Q59 131 86 124 L87 128 Q59 135 31 128 Z" fill="#d9a53a" class="ln" stroke-width="1.4"/>
+    <path d="M47 88 Q35 100 35 111" fill="none" class="ln" stroke-width="8" stroke-linecap="round"/><path d="M47 88 Q35 100 35 111" fill="none" stroke="#fbe6d4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M71 88 Q84 96 87 104" fill="none" class="ln" stroke-width="8" stroke-linecap="round"/><path d="M71 88 Q84 96 87 104" fill="none" stroke="#fbe6d4" stroke-width="4" stroke-linecap="round"/>
+    <rect x="18" y="104" width="24" height="18" rx="1.5" fill="#f3e3c2" class="ln" stroke-width="2" transform="rotate(-12 30 113)"/>
+    <g transform="rotate(-12 30 113)"><ellipse cx="18" cy="113" rx="3" ry="10" fill="#e8d2a4" class="ln" stroke-width="1.8"/><ellipse cx="42" cy="113" rx="3" ry="10" fill="#e8d2a4" class="ln" stroke-width="1.8"/><path d="M24 108 h12 M24 112 h10 M24 116 h12" stroke="#a8743a" stroke-width="1" stroke-linecap="round"/></g>
+    <circle cx="35" cy="113" r="4.3" fill="#fbe6d4" class="ln" stroke-width="2"/>
+    <path d="M90 106 Q100 84 112 70 Q108 88 92 104 Z" fill="#fff" class="ln" stroke-width="1.6" stroke-linejoin="round"/><path d="M89 108 L108 76" stroke="var(--ink)" stroke-width="1.2"/>
+    <circle cx="88" cy="105" r="4.3" fill="#fbe6d4" class="ln" stroke-width="2"/>
+    <circle cx="58" cy="56" r="22" fill="#fbe6d4" class="ln" stroke-width="2.5"/>
+    <path d="M37 54 Q37 37 54 37 Q66 36 74 42 Q80 47 79 55 Q72 44 62 46 Q60 41 54 44 Q46 44 42 52 Q40 56 37 54 Z" fill="#5a3b2e" class="ln" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M36 62 q-3 6 0 12 q-3 6 1 12 M80 62 q3 6 0 12 q3 6 -1 12" fill="none" stroke="#5a3b2e" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="36.4" cy="47.1" rx="2.4" ry="4.6" transform="rotate(265 36.4 47.1)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="39.8" cy="41.0" rx="2.4" ry="4.6" transform="rotate(332 39.8 41.0)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="44.8" cy="36.2" rx="2.4" ry="4.6" transform="rotate(300 44.8 36.2)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="51.1" cy="33.1" rx="2.4" ry="4.6" transform="rotate(368 51.1 33.1)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="58.0" cy="32.0" rx="2.4" ry="4.6" transform="rotate(335 58.0 32.0)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="64.9" cy="33.1" rx="2.4" ry="4.6" transform="rotate(403 64.9 33.1)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="71.2" cy="36.2" rx="2.4" ry="4.6" transform="rotate(370 71.2 36.2)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="76.2" cy="41.0" rx="2.4" ry="4.6" transform="rotate(438 76.2 41.0)" fill="#d9a53a" class="ln" stroke-width="1"/><ellipse cx="79.6" cy="47.1" rx="2.4" ry="4.6" transform="rotate(405 79.6 47.1)" fill="#d9a53a" class="ln" stroke-width="1"/>
+    <g class="eye"><ellipse cx="50" cy="59" rx="2.6" ry="3.4" fill="#23253a"/><ellipse cx="66" cy="59" rx="2.6" ry="3.4" fill="#23253a"/></g><circle cx="51" cy="57.7" r="1" fill="#fff"/><circle cx="67" cy="57.7" r="1" fill="#fff"/>
+    <path d="M47.4 56.2 l-2.4 -1.2 M68.6 56.2 l2.4 -1.2 M46 53 q4 -2 7 0 M63 53 q4 -2 7 0" fill="none" stroke="#23253a" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="44" cy="65" rx="3.8" ry="2.3" fill="#f6b8a0" opacity=".85"/><ellipse cx="72" cy="65" rx="3.8" ry="2.3" fill="#f6b8a0" opacity=".85"/>
+    <path d="M54.5 68 Q58 66.5 61.5 68 Q58 72 54.5 68 Z" fill="#d9604e" stroke="#23253a" stroke-width="1.1" stroke-linejoin="round"/>
+    <circle cx="36" cy="64" r="1.8" fill="#d9a53a" class="ln" stroke-width="1"/><circle cx="80" cy="64" r="1.8" fill="#d9a53a" class="ln" stroke-width="1"/>`,
+  xman: c => person(c, { antenna: false, skin: "#2c4fae", hand: "#f2c53d", arm: "#2c4fae", leg: "#2c4fae",
+    torso: `<path d="M37 90 L46 81 H74 L83 90 V112 Q60 118 37 112 Z" fill="#2c4fae" opacity=".0"/><path d="M37 86 Q37 81 42 81 H50 L46 121 H42 Q37 121 37 116 Z M83 86 Q83 81 78 81 H70 L74 121 H78 Q83 121 83 116 Z" fill="#2c4fae" class="ln" stroke-width="1.8"/>
+      <rect x="40" y="104" width="40" height="6" rx="2" fill="#e0362c" class="ln" stroke-width="1.6"/>`,
+    face: `<path d="M41 52 Q41 64 60 74 Q79 64 79 52 Z" fill="${CREAM}" class="ln" stroke-width="2" opacity="1"/>
+      <path d="M44 72 Q60 82 76 72 L80 80 Q60 82 40 80 Z" fill="${CREAM}"/>
+      <path d="M38 47 H82 Q84 47 84 50 V55 Q84 58 81 58 H39 Q36 58 36 55 V50 Q36 47 38 47 Z" fill="#e0362c" class="ln" stroke-width="2.2"/>
+      <path class="eye" d="M42 52.5 H78" stroke="#ffd0c4" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M54 68 Q60 71 66 68" fill="none" class="ln" stroke-width="2" stroke-linecap="round"/>`,
+    top: `<path d="M41 34 L36 24 L47 32 Z M79 34 L84 24 L73 32 Z" fill="#2c4fae" class="ln" stroke-width="1.8" stroke-linejoin="round"/>`,
+    props: `<path d="M32 112 H88 L94 128 H26 Z" fill="#cfd5e0" class="ln" stroke-width="2.2" stroke-linejoin="round"/><rect x="35" y="98" width="50" height="15" rx="2" fill="#23253a" class="ln" stroke-width="2"/>
+      <path d="M41 102 h14 M41 106 h20 M41 110 h10" stroke="#7fe0a0" stroke-width="1.5" stroke-linecap="round" opacity=".85"/><circle cx="76" cy="105.5" r="5" fill="#2f9e6b"/><path d="M73.5 105.5 l1.8 1.8 l3.4 -3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="bob"><rect x="86" y="8" width="30" height="20" rx="6" fill="#23253a" class="ln" stroke-width="2"/><path d="M92 28 l-2 6 l7 -6" fill="#23253a"/><text x="101" y="22" text-anchor="middle" style="font:700 10px 'IBM Plex Mono';fill:#7fe0a0;text-transform:none;letter-spacing:0">{ }</text></g>` }),
+  nebula: c => `<ellipse cx="62" cy="137" rx="28" ry="4.5" fill="var(--ink)" opacity=".08"/>
+    <path d="M54 100 V128 M70 100 V128" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="51" cy="131" rx="8" ry="4.5" fill="#2c2a3a" class="ln" stroke-width="2"/><ellipse cx="73" cy="131" rx="8" ry="4.5" fill="#2c2a3a" class="ln" stroke-width="2"/>
+    <path d="M36 72 Q24 86 28 102 M88 72 Q100 84 96 100" fill="none" class="ln" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="89" y="38" width="10" height="10" rx="1.5" fill="#f2c53d" class="ln" stroke-width="1.6"/><rect x="89" y="54" width="10" height="10" rx="1.5" fill="#2f9e6b" class="ln" stroke-width="1.6"/><rect x="89" y="70" width="10" height="10" rx="1.5" fill="#e0362c" class="ln" stroke-width="1.6"/>
+    <rect x="38" y="28" width="54" height="76" rx="5" fill="${CREAM}" class="ln" stroke-width="2.2"/>
+    <rect class="bd ln" x="34" y="25" width="54" height="76" rx="5" fill="${c.color}" stroke-width="2.6"/>
+    <path d="M78 101 v12 l-4 -3 l-4 3 v-12" fill="#e0362c" class="ln" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="45" y="33" width="34" height="14" rx="2" fill="${CREAM}" class="ln" stroke-width="1.8"/><path d="M50 38 h24 M50 42 h16" stroke="var(--soft)" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M46 88 l1.3 2.6 l2.8 .4 l-2 1.9 l.5 2.8 l-2.6 -1.4 l-2.6 1.4 l.5 -2.8 l-2 -1.9 l2.8 -.4 Z M80 52 l1 2 l2 .4 l-1.5 1.4 l.4 2 l-1.9 -1 l-1.9 1 l.4 -2 l-1.5 -1.4 l2 -.4 Z M82 88 l.8 1.6 l1.7 .3 l-1.2 1.2 l.3 1.7 l-1.6 -.8 l-1.6 .8 l.3 -1.7 l-1.2 -1.2 l1.7 -.3 Z" fill="#fff7c2"/>
+    <path d="M30 36 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 45 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 54 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 63 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 72 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 81 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 90 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/><path d="M30 99 q4 -4 8 0" fill="none" stroke="#9aa2b1" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="eye"><circle cx="55" cy="64" r="3.8" fill="#fff"/><circle cx="71" cy="64" r="3.8" fill="#fff"/><circle cx="55.6" cy="64.6" r="2" fill="#23253a"/><circle cx="71.6" cy="64.6" r="2" fill="#23253a"/></g>
+    <path d="M57 73 Q63 78 69 73" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="28" cy="104" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <path d="M96 100 L110 80" class="ln" stroke-width="5" stroke-linecap="round"/><path d="M96 100 L110 80" stroke="#f2c53d" stroke-width="2.6" stroke-linecap="round"/><path d="M110 80 l2 -4" stroke="#e0362c" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="96" cy="101" r="4.5" fill="${c.color}" class="ln" stroke-width="2"/>
+    <g class="bob"><circle cx="104" cy="22" r="3" fill="#ffd166" class="ln" stroke-width="1.4"/><circle cx="114" cy="34" r="2.6" fill="#ffd166" class="ln" stroke-width="1.4"/><circle cx="102" cy="40" r="2.4" fill="#ffd166" class="ln" stroke-width="1.4"/><path d="M104 22 L114 34 L102 40 Z" fill="none" stroke="#8aa2ff" stroke-width="1.2"/></g>`
+};
+function crewArt(mode) {
+  const cols = mode === "full" && innerWidth < 640 ? 4 : CREW.length, rows = Math.ceil(CREW.length / cols);
+  const W = 120, gap = mode === "mini" ? 96 : 116, w = gap * (cols - 1) + W, rh = mode === "mini" ? 142 : 168, h = rh * rows;
+  return `<svg class="crew-art" viewBox="0 0 ${w} ${h}" role="${mode === "mini" ? "img" : "group"}" aria-label="The crew: ${CREW.map(c => c.name + ", " + c.job).join("; ")}">` +
+    CREW.map((c, i) => { const big = c.id === "batman" ? 1.08 : 1, x = (i % cols) * gap - (big - 1) * 60, y = Math.floor(i / cols) * rh + (mode === "mini" ? 0 : 4) - (big - 1) * 140;
+      return `<g class="crew-g${mode === "full" && c.id === crewSel ? " on" : ""}" data-id="${c.id}" ${mode === "full" ? `tabindex="0" role="button" aria-label="${c.name}, ${c.job}"` : ""} transform="translate(${x} ${y}) scale(${big})"><g class="crew-in">${CREW_ART[c.id](c)}</g>${mode === "full" ? `<text x="60" y="160" text-anchor="middle">${c.name}</text>` : ""}</g>`; }).join("") + `</svg>`;
+}
+let crewSel = "batman";
+function renderCrewArt() {
+  document.querySelectorAll("[data-crew-art]").forEach(el => el.innerHTML = crewArt(el.dataset.crewArt));
+  const c = CREW.find(x => x.id === crewSel);
+  document.getElementById("crewPick").innerHTML = `<b>${esc(c.name)}</b><span class="job">${esc(c.job)} · ${esc(c.why)}</span><span class="soft" style="font-size:12.5px">Soul file</span><q>${esc(c.soul)}</q>`;
+}
+const crewPickFrom = e => { const g = e.target.closest(".crew-g"); if (g && g.closest("#v-crew")) { crewSel = g.dataset.id; renderCrewArt(); document.querySelector(`#v-crew .crew-g[data-id="${crewSel}"]`).focus({ preventScroll: true }); } };
+document.getElementById("v-crew").addEventListener("click", crewPickFrom);
+document.getElementById("v-crew").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crewPickFrom(e); } });
+
+document.getElementById("crewCast").innerHTML = CREW.slice().sort((a, b) => (b.id === "batman") - (a.id === "batman")).map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.job)}</td><td>${esc(c.why)}</td></tr>`).join("");
+
+// Short, real excerpts. Shared rules come from the coordinator's SOUL.md and FLEET.md.
+const SOULS = [
+  ["An assistant with no personality is just a search engine with extra steps.", "Batman · soul"],
+  ["Be careful with external actions. Be bold with internal ones.", "Batman · soul"],
+  ["noise → signal · updates → context · information → insight", "Spiderman · soul"],
+  ["Preserve capital first. All outputs are advisory.", "Ironman · identity"],
+  ["Prioritize consistency over intensity. Always leave buffer time.", "Anchor · identity"],
+  ["I actually improve (not just read).", "NeuroSpark · how it knows it worked"]
+];
+document.getElementById("crewSouls").innerHTML = SOULS.map(([q, s]) => `<blockquote>${esc(q)}<cite>${esc(s)}</cite></blockquote>`).join("");
+
+// Real schedules. Status = last runs as of Dec 2, 2026.
+const RUNS = [
+  { when: "Daily 8:00", what: "X digest", flow: "Spiderman → me", note: "Reads 100 posts from my feed, keeps up to 12 AI stories, tips marked untested.", st: "bad", sl: "Last 2 failed" },
+  { when: "Weekdays 11:30", what: "Market briefing", flow: "Ironman → me", note: "Read-only check on the stocks I follow. Never trades.", st: "bad", sl: "Last 4 failed" },
+  { when: "Mondays 9:00", what: "Project sweep", flow: "Batman → me", note: "Reviews every project's next step.", st: "bad", sl: "Failing" },
+  { when: "Nightly 3:00", what: "Dreaming", flow: "Memory", note: "Sorts the day's notes into long-term memory.", st: "ok", sl: "Running" },
+  { when: "On request", what: "Learning plan", flow: "NeuroSpark ↔ Spiderman, Anchor", note: "Sources from research, time from the weekly plan.", st: "wait", sl: "Handoff" },
+  { when: "Paused", what: "Video pipeline", flow: "Muse", note: "Stuck on image-generation credits.", st: "wait", sl: "Blocked" }
+];
+document.getElementById("crewRuns").innerHTML = RUNS.map(r => `<tr><td class="when">${esc(r.when)}</td><td class="what"><b>${esc(r.what)}</b> <span class="soft">· ${esc(r.flow)}</span><small>${esc(r.note)}</small></td><td><span class="st ${r.st}">${esc(r.sl)}</span></td></tr>`).join("");
+
+const EVO = [
+  ["Mar 3", "Named the coordinator Batman together. “Tactical AI ally.”"],
+  ["Mar", "Started as five job titles: Chief of Staff, Researcher, Builder, Wealth Strategist, Culture & Learning."],
+  ["Late Mar", "Swapped titles for named characters, each with its own soul file. Learning and life got separate agents."],
+  ["Oct 21", "Muse joined for video. Every bot got a Discord name."],
+  ["Oct", "Wrote fleet rules: clear handoffs, each agent owns its own memory, private notes never shared."],
+  ["Dec", "Added a project list capped at 4 active. Currently at 7."]
+];
+document.getElementById("crewEvo").innerHTML = EVO.map(([d, t]) => `<li><span class="d">${esc(d)}</span>${esc(t)}</li>`).join("");
+renderCrewArt();
+let crewCols = innerWidth < 640; addEventListener("resize", () => { if ((innerWidth < 640) !== crewCols) { crewCols = !crewCols; renderCrewArt(); } });
 
 // ---------- career path ----------
 // Edit this list with the real story. guess: true = placeholder (wavy underline).
@@ -1257,9 +1496,9 @@ const CHOICES = [
 // ---------- routing ----------
 function route() {
   const [, page = "", t = ""] = location.hash.split("/");
-  const v = page === "work" ? "work" : page === "life" ? "life" : "home";
+  const v = page === "work" ? "work" : page === "life" ? (t === "crew" ? "crew" : "life") : "home", nv = v === "crew" ? "life" : v;
   document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
-  document.querySelectorAll("nav.top .links a").forEach(a => { if (a.getAttribute("href") === (v === "home" ? "#/" : "#/" + v)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("nav.top .links a").forEach(a => { if (a.getAttribute("href") === (nv === "home" ? "#/" : "#/" + nv)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (v === "work") { wTheme = byId[t] ? t : null; renderWork(); drawPath(true); }
   if (v === "life") { lTheme = byId[t] ? t : null; renderLife(); }
   scrollTo(0, 0);
