@@ -563,7 +563,7 @@ footer.f a { color:var(--ink); }
         <div class="no mono">Experiment 01 · Ongoing</div>
         <h3>Meet my AI crew</h3>
         <p class="q">Eight AI agents, each with a name, a job and a soul file.</p>
-        <p class="cc-facts">8 agents · 4 routines · since Mar 2026</p>
+        <p class="cc-facts">8 agents · 4 routines · 4 projects · since Mar 2026</p>
         <span class="cc-go">Meet the crew →</span>
       </div>
       <div class="cc-art" data-crew-art="mini"></div>
@@ -1048,7 +1048,11 @@ const RUNS = [
   { when: "Mondays 9:00", what: "Project sweep", flow: "Batman → me", note: "Reviews every project's next step.", st: "bad", sl: "Failing" },
   { when: "Nightly 3:00", what: "Dreaming", flow: "Memory", note: "Sorts the day's notes into long-term memory.", st: "ok", sl: "Running" },
   { when: "On request", what: "Learning plan", flow: "NeuroSpark ↔ Spiderman, Anchor", note: "Sources from research, time from the weekly plan.", st: "wait", sl: "Handoff" },
-  { when: "Paused", what: "Video pipeline", flow: "Muse", note: "Stuck on image-generation credits.", st: "wait", sl: "Blocked" }
+  { when: "Paused", what: "Video pipeline", flow: "Muse", note: "Stuck on image-generation credits.", st: "wait", sl: "Blocked" },
+  { when: "Project", what: "Movie travel map", flow: "Batman → me", note: "A map of places from films I love. On version 2.", st: "ok", sl: "Building" },
+  { when: "Project", what: "Social Saves Inbox", flow: "Batman → X-man, Muse", note: "Sorts the posts I save on social, so I actually use them.", st: "wait", sl: "Design review" },
+  { when: "Project", what: "Already", flow: "Batman → X-man", note: "A small app prototype. Design first, code after I approve.", st: "wait", sl: "Design review" },
+  { when: "Project", what: "Nutrition content", flow: "NeuroSpark → Muse", note: "Learn it first, then turn it into content.", st: "wait", sl: "Waiting on me" }
 ];
 document.getElementById("crewRuns").innerHTML = RUNS.map(r => `<tr><td class="when">${esc(r.when)}</td><td class="what"><b>${esc(r.what)}</b> <span class="soft">· ${esc(r.flow)}</span><small>${esc(r.note)}</small></td><td><span class="st ${r.st}">${esc(r.sl)}</span></td></tr>`).join("");
 
