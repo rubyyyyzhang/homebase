@@ -228,6 +228,8 @@ body { transition:background-color .6s; }
 .cline.on .dot, .cline:hover .dot { fill:var(--lc); }
 .cline .halo { fill:var(--lc); opacity:.15; }
 .cline .dot.big { fill:var(--lc); }
+.cline .qd { fill:var(--tile); stroke:var(--soft); stroke-width:1.5; }
+.ctip .q { margin-top:10px; } .ctip .q + .q { border-top:1px solid var(--hair); padding-top:10px; } .ctip .q h3 { font-size:17px; }
 .cline .tick { fill:var(--tile); stroke:var(--lc); stroke-width:2; }
 .cline .lb { font:400 13.5px 'Inter Tight',sans-serif; fill:var(--ink); paint-order:stroke; stroke:var(--bg); stroke-width:5px; stroke-linejoin:round; }
 .cline .nm { font-weight:600; }
@@ -860,15 +862,15 @@ const CAREER = [
     role: "High school", did: [], tags: [] },
   { name: "Shanghai Normal", label: "B.S. GIS", s: 2011.7, e: 2015.5, years: "2011–2015", city: "Shanghai", school: true,
     role: "B.S. Geographic Information Systems", did: ["Bus stop optimization in Shanghai", "Flood simulation and risk", "Urban growth from satellite images"], tags: ["Spatial stats", "ArcGIS", "Remote sensing"] },
-  { name: "Debate team", label: "Undergrad", s: 2011.8, e: 2015.4, years: "2011–2015", city: "Shanghai", side: true,
+  { name: "Debate team", short: "Debate team", label: "Undergrad", s: 2011.8, e: 2015.4, years: "2011–2015", city: "Shanghai", side: true,
     role: "School debate team", did: [], tags: ["Public speaking", "Thinking on my feet"] },
-  { name: "Shanghai gallery", label: "Summer intern", s: 2014.45, e: 2014.7, years: "Summer 2014", city: "Shanghai", side: true,
+  { name: "Shanghai gallery", short: "Gallery intern", label: "Summer intern", s: 2014.45, e: 2014.7, years: "Summer 2014", city: "Shanghai", side: true,
     role: "Summer intern at a Shanghai gallery", did: [], tags: ["Art", "Curation"] },
   { name: "NYU", label: "M.Eng. Urban Systems", s: 2015.7, e: 2017.4, years: "2015–2017", city: "New York", school: true,
     role: "M.Eng. Urban System Engineering & Management", did: ["NYC transit demand forecast", "Text mining data analyst jobs", "Stock clustering with ML"], tags: ["Machine learning", "R", "Python"] },
-  { name: "Foodpairing", label: "Data scientist intern", s: 2016.75, e: 2017.05, years: "Oct 2016 – Jan 2017", city: "New York", side: true,
+  { name: "Foodpairing", short: "Foodpairing intern", label: "Data scientist intern", s: 2016.75, e: 2017.05, years: "Oct 2016 – Jan 2017", city: "New York", side: true,
     role: "Data scientist intern", did: ["Clustered recipe data so chefs could create new menus", "Finding key ingredients with text mining"], tags: ["Clustering", "Python", "Text mining"] },
-  { name: "NYU lab", label: "Spatial data analyst", s: 2016.85, e: 2017.4, years: "Nov 2016 – May 2017", city: "New York", side: true,
+  { name: "NYU lab", short: "NYU lab analyst", label: "Spatial data analyst", s: 2016.85, e: 2017.4, years: "Nov 2016 – May 2017", city: "New York", side: true,
     role: "Spatial data analyst, part-time", did: ["Map dashboards for a research team", "Pipelines from open data and APIs"], tags: ["APIs", "GeoJSON", "Mapbox"] },
   { name: "Estée Lauder", label: "Analyst · beauty", s: 2017.7, e: 2018.8, years: "2017–2018", city: "New York",
     role: "Data analyst", did: ["Live data quality dashboards", "Influencer campaign tool requirements"], tags: ["SQL", "Tableau", "R"] },
@@ -876,7 +878,7 @@ const CAREER = [
     role: "Market intelligence analyst", did: ["Footprint database across 200+ cities", "Automated market report ETL", "Occupancy index"], tags: ["PostGIS", "SQL", "Tableau"] },
   { name: "LinkedIn", label: "Senior data scientist · hiring", s: 2020.4, e: null, years: "2020–now", city: "New York", ticks: [2022.2, 2023.7],
     role: "Senior data scientist, Talent Solutions", did: ["Experimentation and measurement for hiring products"], tags: ["Experiments", "Causal inference", "Product"] },
-  { name: "UpHonest", label: "VC scout", s: 2023.1, e: null, years: "2023–now", city: "New York", side: true,
+  { name: "UpHonest", short: "UpHonest VC scout", label: "VC scout", s: 2023.1, e: null, years: "2023–now", city: "New York", side: true,
     role: "VC scout, part-time", did: ["Spotting early-stage startups"], tags: ["Startups", "Venture"] }
 ];
 const pathEl = document.getElementById("path"), tipEl = document.getElementById("stop");
@@ -897,12 +899,14 @@ function drawPath() {
       ${(c.ticks || []).map(t => `<circle class="tick" cx="${X(t)}" cy="${y}" r="4"/>`).join("")}
       ${c.mark ? `<circle class="halo" cx="${x1}" cy="${y}" r="15"/>` : ""}<circle class="dot${c.mark ? " big" : ""}" cx="${x1}" cy="${y}" r="${c.mark ? 9 : 7}"/>
       <text class="lb" x="${lx}" y="${ly}" ${end ? 'text-anchor="end"' : ""}><tspan class="nm">${esc(c.name)}</tspan><tspan class="sub">  ${esc(c.label)}</tspan></text></g>`;
-    (extra || []).forEach((ei, k) => { const sd = CAREER[ei], a = X(sd.s), b = X(sd.e ?? NOW), yy = y + (tall ? 38 : 13) + k * (tall ? 40 : 28), far2 = tall || b + 16 > W - 240, end2 = tall && a > W / 2;
-      g += `<g class="cline side" data-i="${ei}" tabindex="0" role="button" aria-label="${esc(sd.name)}, ${esc(sd.role)}, ${esc(sd.years)}">
-        <path d="M ${a} ${yy} H ${far2 ? Math.max(b, a + 200) : b + 200}" stroke="transparent" stroke-width="22"/>
+    if (extra) { const items = extra.map(ei => CAREER[ei]), a = X(Math.min(...items.map(d => d.s))), b = X(Math.max(...items.map(d => d.e ?? NOW)));
+      const yy = y + (tall ? 38 : 13), far2 = true, end2 = tall && a > W / 2, txt = items.map(d => d.short || d.name).join(" · ");
+      g += `<g class="cline side" data-i="${extra[0]}" data-g="${extra.join(",")}" tabindex="0" role="button" aria-label="Side quests: ${esc(txt)}">
+        <path d="M ${a} ${yy} H ${far2 ? Math.max(b, a + txt.length * 6.6) : b + 16 + txt.length * 6.6}" stroke="transparent" stroke-width="24"/>
         <path class="seg" d="M ${a} ${yy} H ${b}" stroke="var(--soft)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
-        <text class="lb" x="${end2 ? b : far2 ? a : b + 16}" y="${yy + 18}" ${end2 ? 'text-anchor="end"' : ""}><tspan class="sub">${esc(sd.name)} · ${esc(sd.label)}</tspan></text></g>`; });
-    prev = [x2, y]; y += 58 + (extra ? 14 + extra.length * (tall ? 40 : 28) - 28 : 0) + (tall ? 22 : 0);
+        ${items.map(d => `<circle class="qd" cx="${X(d.s)}" cy="${yy}" r="3.5"/>`).join("")}
+        <text class="lb" x="${end2 ? b : far2 ? a : b + 16}" y="${far2 ? yy + 18 : yy + 4}" ${end2 ? 'text-anchor="end"' : ""}><tspan class="sub">${esc(txt)}</tspan></text></g>`; }
+    prev = [x2, y]; y += 58 + (extra ? (tall ? 40 : 28) : 0) + (tall ? 22 : 0);
   });
   const H = y + 6, mx = X(2015.6);
   let ax = "";
@@ -919,7 +923,9 @@ let tipI = -1;
 function showTip(i, el) {
   const c = CAREER[i]; tipI = i;
   document.querySelectorAll(".cline").forEach(s => s.classList.toggle("on", +s.dataset.i === i));
-  tipEl.innerHTML = `<div class="mono soft">${esc(c.years)} · ${esc(c.city)}</div><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div>
+  if (el.dataset.g) tipEl.innerHTML = `<div class="mono soft">Side quests</div>` + el.dataset.g.split(",").map(j => { const d = CAREER[+j];
+    return `<div class="q"><h3>${esc(d.name)}</h3><div class="mono soft">${esc(d.years)} · ${esc(d.city)}</div><div class="role">${esc(d.role)}</div>${d.did.length ? `<ul>${d.did.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${d.tags.length ? `<div class="tags">${d.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>`; }).join("");
+  else tipEl.innerHTML = `<div class="mono soft">${esc(c.years)} · ${esc(c.city)}</div><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div>
     ${c.did.length ? `<h4>Projects</h4><ul>${c.did.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${c.tags.length ? `<h4>Learned</h4><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
   tipEl.hidden = false;
   const box = tipEl.parentElement.getBoundingClientRect(), r = (el.querySelector(".dot") || el.querySelector(".seg")).getBoundingClientRect();
